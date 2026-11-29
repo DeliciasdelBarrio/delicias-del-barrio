@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Delicias del Barrio: snacks y bebidas a domicilio.">
+<meta name="theme-color" content="#06050d">
+<meta name="color-scheme" content="dark">
+<title>Delicias del Barrio | Snacks y bebidas a domicilio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="logo-delicias.webp" type="image/webp">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#06050d; --bg2:#0d0b1c; --card:#110e24; --ink:#f6f3ff; --mute:#b9b3d6;
+  --pink:#ff2d95; --cyan:#19d3ff; --green:#39ff6a; --yellow:#ffd23f; --orange:#ff7a1a; --purple:#8a3dff;
+  --display:'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',Impact,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+html.intro-on,html.intro-on body{overflow:hidden}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(60rem 30rem at 85% -5%,rgba(255,45,149,.07),transparent 55%),radial-gradient(50rem 28rem at -10% 35%,rgba(25,211,255,.05),transparent 55%),radial-gradient(45rem 26rem at 100% 75%,rgba(57,255,106,.04),transparent 55%);
+  background-repeat:no-repeat}
+html,body{max-width:100%;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;letter-spacing:.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* neón */
+.n-pink,.n-cyan,.n-green,.n-yellow{text-transform:uppercase}
+.n-pink{color:#fff3fa;text-shadow:0 0 2px #fff,0 0 8px #ff2d95,0 0 22px #ff2d95,0 0 48px rgba(255,45,149,.6)}
+.n-cyan{color:#f0fcff;text-shadow:0 0 2px #fff,0 0 8px #19d3ff,0 0 22px #19d3ff,0 0 48px rgba(25,211,255,.55)}
+.n-green{color:#f2fff5;text-shadow:0 0 2px #fff,0 0 8px #39ff6a,0 0 22px #39ff6a,0 0 48px rgba(57,255,106,.5)}
+.n-yellow{color:#fffbe8;text-shadow:0 0 2px #fff,0 0 8px #ffd23f,0 0 22px #ffd23f}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:800 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;-webkit-tap-highlight-color:transparent}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-pink{background:linear-gradient(135deg,#ff2d95,#ff5a3c);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 6px 26px rgba(255,45,149,.45)}
+.btn-pink:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 38px rgba(255,45,149,.7)}
+.btn-green{background:rgba(57,255,106,.08);border-color:var(--green);color:#c9ffd6;box-shadow:0 0 14px rgba(57,255,106,.35),inset 0 0 14px rgba(57,255,106,.12)}
+.btn-green:hover{transform:translateY(-3px);background:rgba(57,255,106,.18);box-shadow:0 0 28px rgba(57,255,106,.65),inset 0 0 18px rgba(57,255,106,.2)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:.95rem}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#030209;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path .8s var(--ease),opacity .3s .55s;cursor:pointer}
+#intro.out{clip-path:inset(0 0 100% 0);opacity:0}
+#intro .box{display:grid;justify-items:center;gap:22px;padding:24px;text-align:center}
+#intro .logo{display:block;width:auto;height:auto;max-width:min(80vw,400px);max-height:58vh;max-height:58svh;object-fit:contain;opacity:0;animation:neonon 1.1s var(--ease) .1s forwards}
+@keyframes neonon{0%{opacity:0;transform:scale(.93);filter:brightness(.5)}30%{opacity:1;filter:brightness(1.3)}42%{opacity:.5;filter:brightness(.8)}52%{opacity:1;filter:brightness(1.35)}62%{opacity:.85}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+#intro .tag{font:800 .95rem var(--body);letter-spacing:.14em;color:var(--mute);opacity:0;animation:fadein .6s 1.3s forwards}
+#intro .bar{width:min(52vw,200px);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+#intro .bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--cyan),var(--green));box-shadow:0 0 12px var(--pink);animation:load 1.7s var(--ease) forwards}
+#intro .skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:none;border:1px solid rgba(255,255,255,.25);color:var(--mute);border-radius:999px;padding:8px 14px;font:700 .85rem var(--body);cursor:pointer}
+html:not(.js) #intro{display:none}
+@keyframes load{to{transform:scaleX(1)}}
+@keyframes fadein{to{opacity:1}}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(6,5,13,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{width:46px;height:auto}
+.wm{display:grid;line-height:.95;font:800 1.02rem var(--display);text-transform:uppercase;letter-spacing:.02em}
+.wm i{font-style:normal;color:#ffd9ee;text-shadow:0 0 8px #ff2d95}
+.wm i+i{color:#d6f7ff;text-shadow:0 0 8px #19d3ff}
+.nav{position:absolute;left:0;right:0;top:100%;background:rgba(9,7,20,.97);border-bottom:1px solid rgba(255,255,255,.08);padding:8px 20px 20px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s var(--ease),visibility .3s}
+.nav.open{opacity:1;visibility:visible;transform:none}
+.nav ul{list-style:none;margin:0;padding:0;display:grid}
+.nav a.lnk{display:block;padding:15px 4px;font:800 1.15rem var(--body);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink)}
+.nav a.lnk[aria-current="true"]{color:var(--cyan)}
+.nav .btn{margin-top:16px;width:100%}
+.burger{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer;padding:0}
+.burger span{display:block;width:22px;height:2.5px;border-radius:3px;background:var(--ink);position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2.5px;border-radius:3px;background:var(--ink);transition:transform .3s var(--ease)}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(min-width:900px){
+  .burger{display:none}
+  .nav{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;padding:0;display:flex;align-items:center;gap:6px}
+  .nav ul{display:flex;gap:2px}
+  .nav a.lnk{padding:10px 14px;border:0;border-radius:999px;font-size:1rem;color:var(--mute);transition:color .2s,background .2s,text-shadow .2s}
+  .nav a.lnk:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav a.lnk[aria-current="true"]{color:#fff;text-shadow:0 0 12px var(--cyan);background:rgba(25,211,255,.1)}
+  .nav .btn{margin:0 0 0 10px;width:auto}
+}
+
+/* hero */
+.hero{display:grid;gap:18px;align-items:center;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);padding-block:28px 56px}
+.hero-copy{display:grid;gap:20px;justify-items:start}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--green);color:#c9ffd6;font:800 .9rem var(--body);box-shadow:0 0 14px rgba(57,255,106,.35),inset 0 0 12px rgba(57,255,106,.12)}
+.badge svg{width:20px;height:20px}
+.hero h1{font-size:clamp(1.85rem,8.4vw,4.1rem);line-height:.96;text-transform:uppercase;letter-spacing:.015em}
+.hero h1 span{display:block}
+.hero .lead{font-size:1.15rem;color:var(--mute);max-width:34ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.cta-row .btn{flex:1 1 220px;white-space:nowrap}
+.hero-viz{position:relative;display:grid;place-items:center;padding:8px 6px 46px}
+.sign{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;max-width:520px}
+.sign::before{content:"";position:absolute;inset:-10% -22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 50% 42%,rgba(255,45,149,.20),rgba(255,45,149,.07) 55%,transparent),radial-gradient(closest-side at 50% 82%,rgba(25,211,255,.13),transparent)}
+.sign .logo{display:block;width:min(100%,430px);height:auto}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr;gap:40px}.hero-viz{padding-bottom:56px}}
+.js .h-in{opacity:0;transform:translateY(22px)}
+html.ready .h-in{animation:rise .8s var(--ease) calc(var(--i,0)*110ms) forwards}
+.js .h-viz{opacity:0;transform:scale(.94)}
+html.ready .h-viz{animation:pop .9s var(--ease) .25s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* secciones */
+section{padding-block:72px;overflow-x:clip}
+#menu{padding-bottom:24px}
+#como-pedir{padding-top:36px}
+.sec-head{display:grid;gap:12px;margin-bottom:32px;max-width:640px}
+.sec-head h2{font-size:clamp(2.1rem,7.5vw,3.3rem)}
+.panel h3,.final h2{text-transform:uppercase}
+.sec-head p{color:var(--mute)}
+.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+
+/* menú */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 14px;margin:0 -20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--ink);font:800 1rem var(--body);cursor:pointer;transition:all .25s var(--ease)}
+.tab:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--pink),var(--purple));border-color:transparent;box-shadow:0 6px 24px rgba(255,45,149,.45)}
+.grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 18px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.grid .card{flex:0 0 auto;width:min(78vw,260px);scroll-snap-align:start}
+@media(min-width:700px){.grid .card{width:270px}}
+.card{--c:var(--pink);position:relative;display:flex;flex-direction:column;background:var(--card);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:22px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;animation:cardin .5s var(--ease) calc(var(--i,0)*70ms) both}
+@keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 14px 44px color-mix(in srgb,var(--c) 40%,transparent)}
+.media{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) 30%,transparent),transparent 68%),#0a0818;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.media img.ph{object-fit:contain;padding:16px}
+.card:hover .media img{transform:scale(1.1) rotate(-2deg)}
+.card-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.card h3{font-size:1.4rem}
+.card p{color:var(--mute);font-size:.98rem}
+.buy{display:grid;gap:10px;margin-top:auto;padding-top:10px}
+.price{display:grid;line-height:1.1}
+.price b{font:800 1.6rem var(--display);color:var(--yellow);text-shadow:0 0 12px rgba(255,210,63,.45)}
+
+/* cómo pedir */
+.steps{display:grid;gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;position:relative;padding:22px 20px 22px 20px;border-radius:20px;background:var(--card);border:1px solid rgba(255,255,255,.1);transition:transform .3s var(--ease),border-color .3s}
+.steps li:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:50%;font:800 1.4rem var(--display);color:#fff;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 0 18px rgba(255,45,149,.6)}
+.steps h3{font-size:1.25rem;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:.98rem}
+.info{display:grid;gap:18px;margin-top:28px}
+.info .badge{justify-self:center;text-align:center}
+/* ventanita verde: se toca (flecha) para ver las zonas de entrega */
+.zbtn{flex-direction:column;gap:12px;width:100%;max-width:440px;padding:14px 18px;border-radius:22px;background:rgba(57,255,106,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .25s,background .25s}
+.zbtn:hover{background:rgba(57,255,106,.12);box-shadow:0 0 24px rgba(57,255,106,.55),inset 0 0 14px rgba(57,255,106,.18)}
+.zrow{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+.zrow .zi{flex:none}
+.zgo{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px 6px 16px;border-radius:999px;border:1px solid rgba(57,255,106,.6);background:rgba(57,255,106,.14);color:#f2fff5;font:800 .92rem/1.15 var(--body)}
+.zarr{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#04210c;box-shadow:0 0 12px rgba(57,255,106,.65);font-style:normal}
+.zbtn .zarr svg{width:18px;height:18px;transform:rotate(180deg);transition:transform .3s var(--ease)}
+.zbtn[aria-expanded="true"] .zarr svg{transform:none}
+.zbtn[aria-expanded="false"] .zarr{animation:znudge 1.6s ease-in-out infinite}
+@keyframes znudge{50%{transform:translateY(3px)}}
+.zones{display:grid;gap:14px;justify-items:center;padding:24px 20px 26px;text-align:center;border-radius:24px;background:var(--card);border:1.5px solid rgba(57,255,106,.6);box-shadow:0 0 22px rgba(57,255,106,.2);scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.zones[hidden]{display:none}
+.zones:not([hidden]){animation:zfade .35s var(--ease)}   /* solo opacidad: así el desplazamiento al abrir queda exacto */
+@keyframes zfade{from{opacity:0}}
+.zones h3{font-size:1.5rem}
+.zones .zclose{grid-column:auto;padding:8px 14px}
+.zlist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin:0;padding:0;list-style:none}
+.zlist li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:12px;background:rgba(57,255,106,.07);border:1px solid rgba(57,255,106,.3);font:800 .95rem/1.2 var(--body);color:var(--ink)}
+.zlist li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+@media(min-width:860px){
+  .info{grid-template-columns:1fr auto 1fr}
+  .info .badge{flex-direction:column;align-self:center;max-width:170px;padding:14px 12px;border-radius:22px}
+  .info .badge .zi{width:30px;height:30px}
+  .zbtn{width:auto}
+  .zrow{flex-direction:column;text-align:center;gap:8px}
+  .zgo{flex-direction:column;gap:6px;width:100%;padding:8px 10px;border-radius:16px;text-align:center}
+  /* ventanita verde al centro; las zonas se abren en una fila completa debajo, sin tapar los horarios */
+  .info .panel.pay{grid-column:1;grid-row:1}
+  .info .zbtn{grid-column:2;grid-row:1}
+  .info .panel.del{grid-column:3;grid-row:1}
+  .info .zones{grid-column:1/-1;grid-row:2}
+}
+.panel{padding:26px 22px;border-radius:24px;background:var(--card);border:1.5px solid rgba(255,255,255,.1);display:grid;gap:16px;align-content:start}
+.panel h3{font-size:1.6rem}
+.panel.pay{border-color:rgba(255,45,149,.5);box-shadow:0 0 22px rgba(255,45,149,.18)}
+.panel.del{border-color:rgba(25,211,255,.5);box-shadow:0 0 22px rgba(25,211,255,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-weight:800;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.chip:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 0 18px rgba(255,45,149,.4)}
+.chip svg{width:24px;height:24px;color:var(--pink)}
+.hours{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(25,211,255,.07);border:1px solid rgba(25,211,255,.25)}
+.hours b{color:var(--green)}
+.mini{color:var(--mute);font-size:.92rem}
+
+/* contacto */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.contact{grid-template-columns:repeat(4,1fr)}}
+.cbox{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--card);border:1.5px solid rgba(255,255,255,.12);text-decoration:none;min-height:84px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+a.cbox:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 0 26px rgba(57,255,106,.35)}
+.cbox svg{width:34px;height:34px;flex:none}
+.cbox small{display:block;color:var(--mute);font-size:.8rem;line-height:1.2}
+.cbox b{font-size:1.08rem;word-break:break-word}
+.cbox.wa svg{color:var(--green)}.cbox.fb svg{color:var(--cyan)}.cbox.tk svg{color:var(--pink)}
+.final{margin-top:34px;padding:34px 22px;border-radius:28px;text-align:center;display:grid;gap:16px;justify-items:center;border:2px solid var(--pink);background:radial-gradient(circle at 50% 0,rgba(255,45,149,.2),transparent 70%),#0b0919;box-shadow:0 0 30px rgba(255,45,149,.35),inset 0 0 30px rgba(255,45,149,.1)}
+.final h2{font-size:clamp(1.9rem,7vw,3rem)}
+footer{padding:30px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:var(--mute);font-size:.92rem;text-align:center}
+footer .wrap{display:grid;gap:8px;justify-items:center}
+footer .mark{width:96px;height:auto}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv:not(.in),.js .h-in,.js .h-viz{opacity:1;transform:none}
+}
+
+/* ajustes responsive */
+@media (max-width:900px){
+.hero{text-align:center;}
+.hero-copy{justify-items:center;}
+.hero .lead{max-width:100%;}
+}
+@media (max-width:480px){
+.zlist{gap:6px}
+.zlist li{min-height:36px;padding:4px 12px;font-size:.9rem}
+.sign .logo{max-width:280px;}
+.hero h1{font-size:2rem;}
+.cta-row .btn{flex:1 1 100%;}
+}
+.hours li{flex-wrap:wrap;}
+@media (min-width:1400px){
+.wrap{max-width:1400px;}
+.hero h1{font-size:5rem;}
+}
+@media (min-width:900px){
+.grid{padding:14px 16px 34px;margin:0 -16px;scroll-padding-inline:16px}
+}
+/* carrusel en computadora: flechas y arrastre con el mouse */
+.grid-wrap{position:relative}
+.grid-arrow{display:none;position:absolute;top:92px;z-index:3;width:46px;height:46px;padding:0 0 4px;border-radius:50%;border:1.5px solid var(--cyan);background:rgba(6,5,13,.92);color:var(--cyan);font:800 1.7rem/1 var(--body);box-shadow:0 0 14px rgba(25,211,255,.55);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .2s}
+.grid-arrow.show{opacity:1;pointer-events:auto}
+.grid-arrow:hover{transform:scale(1.1)}
+.grid-arrow.prev{left:-14px}
+.grid-arrow.next{right:-14px}
+@media (hover:hover){.grid-arrow{display:grid;place-items:center}.grid{cursor:grab}.grid .btn{cursor:pointer}}
+.grid.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+
+/* categorías: flechas y degradado que avisan que se desliza */
+.tabs-wrap{position:relative;margin-bottom:14px}
+.tabs-wrap .tabs{margin-bottom:0}
+.tabs-arrow{position:absolute;top:4px;height:48px;width:64px;display:flex;align-items:center;border:0;padding:0;cursor:pointer;color:var(--cyan);font:800 1.5rem/1 var(--body);opacity:0;pointer-events:none;transition:opacity .25s}
+.tabs-arrow.show{opacity:1;pointer-events:auto}
+.tabs-arrow.prev{left:-20px;justify-content:flex-start;padding-left:20px;background:linear-gradient(90deg,var(--bg) 35%,transparent)}
+.tabs-arrow.next{right:-20px;justify-content:flex-end;padding-right:20px;background:linear-gradient(270deg,var(--bg) 35%,transparent)}
+.tabs-arrow i{display:grid;place-items:center;width:34px;height:34px;padding-bottom:3px;border-radius:50%;border:1.5px solid var(--cyan);background:rgba(25,211,255,.14);box-shadow:0 0 12px rgba(25,211,255,.5);font-style:normal}
+.tabs-arrow.next.show i{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.btn-back{grid-column:1/-1;border:0;background:none;color:var(--mute);font:800 .95rem var(--body);padding:8px;cursor:pointer;text-decoration:underline}
+@media(max-width:899px){
+.hero{min-height:0;padding-block:28px 0}
+.hero-viz{padding-bottom:0}
+#menu{padding-top:12px}
+}
+
+/* aviso antes de ir a WhatsApp */
+html.modal-on{overflow:hidden}
+#askWa,#optDlg{width:min(92vw,440px);padding:0;border:2px solid var(--pink);border-radius:26px;background:radial-gradient(circle at 50% 0,rgba(255,45,149,.2),transparent 70%),#0b0919;color:var(--ink);box-shadow:0 0 30px rgba(255,45,149,.35)}
+#askWa::backdrop,#optDlg::backdrop{background:rgba(6,5,13,.8);backdrop-filter:blur(3px)}
+#askWa[open],#optDlg[open]{animation:askin .35s var(--ease)}
+@keyframes askin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.ask-box{position:relative;display:grid;gap:14px;justify-items:center;padding:36px 22px 24px;text-align:center}
+.ask-box h2{font-size:clamp(1.7rem,6vw,2.1rem)}
+.ask-box p{margin:0;color:var(--mute)}
+.ask-actions{display:grid;gap:12px;width:100%;margin-top:8px}
+.ask-actions .btn{width:100%;padding:12px 20px;line-height:1.2;text-align:center;white-space:normal}
+.ask-x{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mute);font:400 1.9rem/1 var(--body);cursor:pointer}
+.ask-x:hover{color:#fff}
+
+/* ===== pedido (carrito inferior desplegable) ===== */
+html.cart-open{overflow:hidden}
+html.has-cart footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.cart-backdrop{position:fixed;inset:0;z-index:55;background:rgba(3,2,9,.62);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+html.cart-open .cart-backdrop{opacity:1;visibility:visible}
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.cart[hidden]{display:none}
+.cart:not([hidden]){animation:cartin .45s var(--ease)}
+@keyframes cartin{from{transform:translateY(120%)}}
+@keyframes bump{40%{transform:scale(1.025)}}
+.cart-sheet{pointer-events:auto;width:100%;max-width:640px;display:flex;flex-direction:column;max-height:min(600px,calc(100svh - 80px));overflow:hidden;border-radius:22px;border:1.5px solid rgba(57,255,106,.7);background:rgba(11,9,25,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 26px rgba(57,255,106,.28),0 -8px 40px rgba(0,0,0,.55)}
+.cart-sheet.bump{animation:bump .45s var(--ease)}
+.cart-head{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.cart-head:focus-visible{outline-offset:-4px}
+.cart-ico{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1.5px solid var(--green);background:rgba(57,255,106,.1);color:#c9ffd6;box-shadow:0 0 12px rgba(57,255,106,.35)}
+.cart-ico svg{width:24px;height:24px}
+.cart-count{position:absolute;top:-8px;right:-9px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font:800 .8rem/22px var(--body);font-style:normal;text-align:center;box-shadow:0 0 10px var(--pink)}
+.cart-sum{display:grid;flex:1;min-width:0;line-height:1.1}
+.cart-sum small{color:var(--mute);font-size:.82rem;font-weight:700}
+.cart-sum b{font:800 1.5rem var(--display);color:var(--yellow);text-shadow:0 0 12px rgba(255,210,63,.45)}
+.cart-act{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:linear-gradient(135deg,var(--pink),#ff5a3c);color:#fff;font:800 .95rem var(--body);box-shadow:0 4px 18px rgba(255,45,149,.45)}
+.cart-act svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.cart.open .cart-act svg{transform:rotate(180deg)}
+.cart-body{display:grid;grid-template-rows:0fr;flex:0 1 auto;min-height:0;visibility:hidden;transition:grid-template-rows .35s var(--ease),visibility .35s}
+.cart.open .cart-body{grid-template-rows:1fr;visibility:visible}
+.cart-inner{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cart-scroll{flex:1 1 auto;min-height:0;padding:0 14px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid rgba(255,255,255,.1)}
+.cart-list{margin:0;padding:0;list-style:none}
+.ci{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ci:last-child{border-bottom:0}
+.ci-top,.ci-bot{display:flex;justify-content:space-between;gap:12px}
+.ci-top{align-items:flex-start}
+.ci-bot{align-items:center}
+.ci-nm{min-width:0;font-size:1.02rem;line-height:1.2;overflow-wrap:anywhere}
+.ci-unit{flex:1;color:var(--mute);font-size:.85rem;text-align:center}
+.cart-extra{display:grid;justify-items:center;gap:2px;padding:10px 0 6px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.ci-sub{flex:none;font:800 1.15rem var(--display);color:var(--yellow)}
+.step{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.04)}
+.step button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font:800 1.4rem/1 var(--body);cursor:pointer}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:32px;text-align:center;font:800 1.2rem var(--display)}
+.ci-rm{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid rgba(255,45,149,.55);border-radius:999px;background:rgba(255,45,149,.08);color:#ffd0e7;font:800 .9rem var(--body);cursor:pointer}
+.ci-rm svg{width:18px;height:18px}
+.cart-foot{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02)}
+.cart-total{display:grid;flex:none;gap:2px;line-height:1}
+.cart-total span{color:var(--mute);font:700 .8rem var(--body)}
+.cart-total b{font:800 1.7rem var(--display);color:var(--yellow);text-shadow:0 0 12px rgba(255,210,63,.45)}
+.btn-wa{flex:1;min-width:0;padding:0 16px;background:var(--green);color:#04210c;box-shadow:0 0 0 4px rgba(57,255,106,.18),0 8px 26px rgba(57,255,106,.5)}
+.btn-wa:hover{transform:translateY(-2px)}
+.cart-extra .mini{font-size:.85rem}
+.cart-clear{min-height:40px;padding:0 14px;border:0;background:none;color:var(--mute);font:700 .9rem var(--body);text-decoration:underline;cursor:pointer}
+.cart-clear.sure{color:#ffd0e7}
+.btn.add{width:100%;padding:0 14px;line-height:1.15;text-align:center}
+.btn.add.ok{background:var(--green);color:#04210c;box-shadow:0 0 22px rgba(57,255,106,.6)}
+.inbag{position:absolute;top:10px;left:10px;z-index:2;padding:5px 10px;border-radius:999px;border:1.5px solid var(--green);background:rgba(6,5,13,.88);color:#c9ffd6;font:800 .8rem/1 var(--body);box-shadow:0 0 12px rgba(57,255,106,.4);pointer-events:none}
+.inbag:empty{display:none}
+
+/* precios: nota de hamburguesas y doble precio de snacks */
+.price .pnote{margin-top:4px;color:var(--mute);font:700 .8rem/1.25 var(--body)}
+.price .tiers{display:flex;flex-wrap:wrap;gap:6px 18px}
+.price .tiers span{display:grid;gap:2px}
+.price .tiers small{color:var(--mute);font:700 .8rem/1 var(--body)}
+.price .tiers b{font-size:1.45rem}
+
+/* ventanita de opciones (complementos / tamaño) */
+#optDlg{max-height:calc(100svh - 24px);overflow:auto}
+.opt-box h2{overflow-wrap:anywhere}
+.opt-note{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,210,63,.5);background:rgba(255,210,63,.07);color:#fff3c4;font-size:.95rem;line-height:1.4;text-align:left}
+.opt-note b{color:var(--yellow)}
+.opt-list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.opt-list li{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.opt-list em{flex:none;font-style:normal;font:800 1rem var(--display);color:var(--yellow)}
+.btn-cyan{background:rgba(25,211,255,.08);border-color:var(--cyan);color:#d6f7ff;box-shadow:0 0 14px rgba(25,211,255,.35),inset 0 0 14px rgba(25,211,255,.12)}
+.btn-cyan:hover{transform:translateY(-3px);background:rgba(25,211,255,.18);box-shadow:0 0 28px rgba(25,211,255,.65),inset 0 0 18px rgba(25,211,255,.2)}
+.ci-nm{display:grid;gap:2px}
+.ci-nm b{font-weight:800}
+.ci-var{color:var(--mute);font-size:.85rem;line-height:1.25}
+.ci-obs{color:#ffe9a6}
+
+/* observaciones de las hamburguesas */
+.opt-obs{display:grid;gap:8px;text-align:left}
+.opt-obs-t{font:800 .95rem var(--body);color:var(--ink)}
+.opt-obs-h{margin:0;color:var(--mute);font-size:.88rem;line-height:1.35}
+.opt-obs textarea{width:100%;min-height:78px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--ink);font:600 1rem/1.35 var(--body);resize:vertical}
+.opt-obs textarea::placeholder{color:rgba(255,255,255,.4)}
+.opt-obs textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-color:var(--cyan)}
+.opt-todo{min-height:46px;padding:8px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--ink);font:800 .95rem var(--body);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.opt-todo:hover{border-color:var(--cyan)}
+.opt-todo.on{border-color:var(--cyan);background:rgba(25,211,255,.16);color:#f0fcff;box-shadow:0 0 14px rgba(25,211,255,.45),inset 0 0 12px rgba(25,211,255,.14)}
+.opt-todo:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* sabores en la tarjeta */
+.card .flav{font-size:.92rem}
+.flav b{color:var(--ink)}
+
+/* ventanita: sabores en dos columnas */
+.ask-actions.flavs{grid-template-columns:1fr 1fr}
+.ask-actions.flavs .btn:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ventanita: bebidas preparadas (tamaño + alcohol + onzas) */
+.ask-actions.prep{gap:16px;text-align:left}
+.opt-set{min-width:0;margin:0;padding:0;border:0}
+.opt-set legend{display:block;width:100%;margin:0 0 8px;padding:0;font:800 .95rem var(--body);color:var(--ink)}
+.opt-choices{display:grid;gap:8px}
+.opt-choices.two{grid-template-columns:1fr 1fr}
+.opt-choices.three{grid-template-columns:1fr 1fr 1fr}
+.opt-choices.three .opt-pick span{padding:8px 4px;font-size:.95rem}
+.opt-pick{position:relative;display:block}
+.opt-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt-pick span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 10px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);font:800 .95rem/1.2 var(--body);text-align:center;transition:border-color .2s,background .2s,box-shadow .2s}
+.opt-pick:hover span{border-color:var(--cyan)}
+.opt-pick input:checked+span{border-color:var(--cyan);background:rgba(25,211,255,.16);color:#f0fcff;box-shadow:0 0 14px rgba(25,211,255,.45),inset 0 0 12px rgba(25,211,255,.14)}
+.opt-pick input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.opt-oz-t{display:block;margin-bottom:8px;font:800 .95rem var(--body);color:var(--ink)}
+.opt-oz-row{display:flex;align-items:center;gap:14px}
+.opt-oz-p{font:800 1.2rem var(--display);color:var(--yellow)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn:disabled:hover{transform:none}
+
+</style>
+</head>
+<body>
+
+<!-- Íconos de la interfaz (WhatsApp, Facebook, TikTok, pagos y moto) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.18 1.6 6L4 28l7.1-1.86a12.03 12.03 0 0 0 4.94 1.06h.01C22.7 27.2 28 21.8 28 15.17 28 11.96 26.75 8.94 24.5 6.7A11.9 11.9 0 0 0 16.04 3zm0 22.2h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-4.2 1.1 1.12-4.1-.24-.38a9.97 9.97 0 0 1-1.53-5.33c0-5.5 4.5-10 10.04-10 2.68 0 5.2 1.04 7.1 2.94a9.94 9.94 0 0 1 2.93 7.08c0 5.52-4.5 10.01-10.04 10.01zm5.5-7.5c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.64.72.23 1.37.2 1.88.12.57-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.8 3 16c0 6.5 4.8 11.9 11 12.9v-9.1h-3.3V16H14v-2.8c0-3.2 1.9-5 4.8-5 1.4 0 2.9.25 2.9.25v3.2h-1.6c-1.6 0-2.1 1-2.1 2V16h3.6l-.6 3.8h-3v9.1C24.200 27.900 29 22.500 29 16c0-7.200-5.800-13-13-13z"/></symbol>
+    <symbol id="i-tk" viewBox="0 0 32 32"><path fill="currentColor" d="M22.6 3h-4.1v17.2a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.06 1.1.17V12.5a7.8 7.8 0 1 0 6.7 7.7V11.4a9.1 9.1 0 0 0 5.4 1.8V9.1a5.4 5.4 0 0 1-5.4-6.1z"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l2-7h-4M14 10l-2-4H8M16 10h3l1.500 4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  </defs>
+</svg>
+
+<!-- Apertura -->
+<div id="intro" role="presentation" aria-hidden="true">
+  <button class="skip" type="button" id="skipIntro">Saltar</button>
+  <div class="box">
+    <img class="logo" src="logo-delicias.webp" width="932" height="1024" alt="Delicias del Barrio, snacks y bebidas" decoding="async" fetchpriority="high">
+    <div class="tag">SNACKS Y BEBIDAS A DOMICILIO</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Delicias del Barrio, ir al inicio">
+      <img class="mark" src="logo-delicias.webp" width="932" height="1024" alt="" decoding="async"><span class="wm"><i>Delicias</i><i>del Barrio</i></span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú de navegación"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a class="lnk" href="#inicio">Inicio</a></li>
+        <li><a class="lnk" href="#menu">Menú</a></li>
+        <li><a class="lnk" href="#como-pedir">Cómo pedir</a></li>
+        <li><a class="lnk" href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="btn btn-green btn-sm" data-wa="Hola, quiero hacer un pedido." href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="inicio" style="padding-block:0">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1 class="h-in" style="--i:0"><span class="n-pink">Snacks y bebidas</span><span class="n-cyan">directo a tu puerta</span></h1>
+      <p class="lead h-in" style="--i:1">Antojos calientes, bebidas frescas y burbujeantes. Descubre el menú, elige lo que se te antoja y pídelo en minutos.</p>
+      <div class="cta-row h-in" style="--i:2">
+        <a class="btn btn-pink" href="#menu">Explorar el menú</a>
+        <a class="btn btn-green" data-wa="Hola, quiero hacer un pedido." href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-viz h-viz">
+      <div class="sign">
+        <img class="logo" src="logo-delicias.webp" width="932" height="1024" alt="Delicias del Barrio, snacks y bebidas" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="n-pink">Nuestro menú</h2>
+      <p>Toca "Agregar a mi pedido" en lo que se te antoje y ve armando tu pedido. Cuando termines, ábrelo abajo, revisa el total y mándalo por WhatsApp listo para enviar.</p>
+    </div>
+    <div class="tabs-wrap rv"><button class="tabs-arrow prev" type="button" id="tabPrev" aria-label="Ver categorías anteriores"><i>‹</i></button><div class="tabs" role="tablist" aria-label="Categorías del menú" id="tabs"></div><button class="tabs-arrow next" type="button" id="tabNext" aria-label="Ver más categorías"><i>›</i></button></div>
+    <div class="grid-wrap"><button class="grid-arrow prev" type="button" id="gridPrev" aria-hidden="true" tabindex="-1">‹</button><div class="grid" id="grid" role="tabpanel" aria-live="polite"></div><button class="grid-arrow next" type="button" id="gridNext" aria-hidden="true" tabindex="-1">›</button></div>
+
+  </div>
+</section>
+
+<!-- CÓMO PEDIR -->
+<section id="como-pedir">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="n-green">Cómo hacer tu pedido</h2>
+      <p>Cuatro pasos y listo. Todos los pedidos son a domicilio.</p>
+    </div>
+    <ol class="steps rv">
+      <li><h3>Elige tu antojo</h3><p>Recorre el menú y decide qué se te antoja hoy y ponlo en tu orden.</p></li>
+      <li><h3>Envía tu pedido</h3><p>Revisa tu pedido abajo y toca "Hacer pedido": se abre WhatsApp con todo listo.</p></li>
+      <li><h3>Confirma tus datos</h3><p>Compártenos tu dirección y elige tu forma de pago.</p></li>
+      <li><h3>Recíbelo en casa</h3><p>Llevamos tu pedido hasta tu puerta.</p></li>
+    </ol>
+    <div class="info">
+      <div class="panel pay rv">
+        <h3 class="n-pink">Métodos de pago</h3>
+        <div class="chips">
+          <span class="chip"><svg><use href="#i-cash"/></svg>Efectivo</span>
+          <span class="chip"><svg><use href="#i-card"/></svg>Tarjeta</span>
+          <span class="chip"><svg><use href="#i-swap"/></svg>Transferencias</span>
+        </div>
+        <p class="mini">Confirma con nosotros el método disponible al hacer tu pedido.</p>
+      </div>
+      <button class="badge zbtn rv" id="zonasBtn" type="button" aria-expanded="false" aria-controls="zonas">
+        <span class="zrow"><svg class="zi" aria-hidden="true"><use href="#i-moto"/></svg><span>Únicamente entregas a domicilio · ¡El servicio de entrega es gratis!</span></span>
+        <span class="zgo"><span id="zonasTxt">Ver zonas de entrega</span><i class="zarr" aria-hidden="true"><svg><use href="#i-chev"/></svg></i></span>
+      </button>
+      <div class="zones" id="zonas" hidden>
+        <h3 class="n-green">Zonas de entrega</h3>
+        <p class="mini">Llevamos tu pedido a domicilio, sin costo, en estas zonas:</p>
+        <ul class="zlist" id="zonasList"></ul>
+        <button class="btn-back zclose" type="button" id="zonasClose">▲ Ocultar zonas</button>
+      </div>
+      <div class="panel del rv">
+        <h3 class="n-cyan">Entregas a domicilio</h3>
+        <p>Únicamente entregas a domicilio por el momento.</p>
+        <ul class="hours">
+          <li><span>Jueves</span><b>5:00 PM a 11:00 PM</b></li>
+          <li><span>Viernes y sábado</span><b>5:00 PM a 12:00 AM</b></li>
+        </ul>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="n-pink">Contacto</h2>
+      <p>Escríbenos para pedir o resolver cualquier duda.</p>
+    </div>
+    <div class="contact rv" id="contact"></div>
+    <div class="final rv">
+      <h2 class="n-green">¿Se te antojó algo?</h2>
+      <p style="color:var(--mute)">Pídelo ya y refresca tu día.</p>
+      <a class="btn btn-pink" data-wa="Hola, quiero hacer un pedido." href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="mark" src="logo-delicias.webp" width="932" height="1024" alt="" decoding="async">
+    <p>Delicias del Barrio · Snacks y bebidas · Únicamente entregas a domicilio</p>
+  </div>
+</footer>
+
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart" id="cart" aria-label="Tu pedido" hidden>
+  <div class="cart-sheet" id="cartSheet">
+    <button class="cart-head" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartBody">
+      <span class="cart-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg><i class="cart-count" id="cartCount" aria-hidden="true">0</i></span>
+      <span class="cart-sum"><small id="cartLabel">Tu pedido</small><b id="cartTotal">$0</b></span>
+      <span class="cart-act"><span id="cartAct">Ver mi pedido</span><svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-inner">
+        <div class="cart-scroll">
+          <ul class="cart-list" id="cartList"></ul>
+          <div class="cart-extra">
+            <p class="mini">Tu dirección y forma de pago los confirmas por WhatsApp. Revise bien su pedido antes de confirmar.</p>
+            <button class="cart-clear" type="button" id="cartClear">Vaciar pedido</button>
+          </div>
+        </div>
+        <div class="cart-foot">
+          <div class="cart-total"><span>Total</span><b id="cartTotal2">$0</b></div>
+          <button class="btn btn-wa" type="button" id="cartSend"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hacer pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="sr" id="cartLive" aria-live="polite"></div>
+
+<dialog id="askWa" aria-labelledby="askWaTitle">
+  <div class="ask-box">
+    <button class="ask-x" type="button" id="askX" aria-label="Cerrar">&times;</button>
+    <h2 class="n-pink" id="askWaTitle">Antes de ir a WhatsApp</h2>
+    <p>¿Quieres ver primero el menú de la página para saber qué pedir?</p>
+    <div class="ask-actions">
+      <button class="btn btn-pink" type="button" id="askMenu">Ver menú antes de pedir</button>
+      <button class="btn btn-green" type="button" id="askGo"><svg><use href="#i-wa"/></svg>Ya sé qué quiero pedir, ir a WhatsApp</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="optDlg" aria-labelledby="optTitle">
+  <div class="ask-box opt-box">
+    <button class="ask-x" type="button" id="optX" aria-label="Cerrar">&times;</button>
+    <h2 class="n-pink" id="optTitle"></h2>
+    <p id="optLead"></p>
+    <div class="opt-note" id="optNote"></div>
+    <div class="ask-actions" id="optActs"></div>
+  </div>
+</dialog>
+
+<script>
+/* ============ CONFIGURACIÓN DEL NEGOCIO (editar aquí) ============ */
+var CONFIG = {
+  whatsapp: '525650384794',      // número principal con lada de país, sin + ni espacios (aquí llegan todos los pedidos)
+  whatsappLabel: '565 038 4794',
+  whatsapp2: '525535547727',     // segundo número, solo para la sección Contacto (opcional; déjalo '' para quitarlo)
+  whatsapp2Label: '55 3554 7727',
+  facebook: { label: 'Delicias del barrio', url: 'https://www.facebook.com/profile.php?id=61578706674111' },
+  tiktok:   { label: 'delicias.del.barr',   url: 'https://www.tiktok.com/@delicias.del.barr' }
+};
+
+/* ============ ZONAS DE ENTREGA (editar aquí) ============ */
+/* Se ven al tocar la flecha de la ventanita verde de "entregas a domicilio". Agrega, quita o cambia nombres; una zona por línea. */
+var ZONAS = [
+  "Rinconada de Aragón",
+  "Fuentes de Aragón",
+  "Alborada de Aragón",
+  "Cd. Azteca 2da. y 3ra. sección",
+  "Polígonos 1, 2, 3 y 5",
+  "Ignacio Allende",
+  "Petroquímica",
+  "Sauces",
+  "Colonial",
+  "México Prehispánica",
+  "La Florida Cd. Azteca",
+  "Jardines de Aragón",
+  "Álamos de Aragón"
+];
+
+/* ============ MENÚ (productos y precios) ============ */
+/*
+  CÓMO AGREGAR UN PRODUCTO
+  1) Copia UNA de estas líneas completas y pégala dentro de la sección que quieras:
+
+     Producto de precio único (Hamburguesas, Bebidas...):
+     { nombre: "Nombre del producto", descripcion: "Qué lleva", precio: 0, color: "--pink", foto: "fotos/producto.jpg" },
+
+     Producto con sabores (Bebidas):
+     { nombre: "Nombre del producto", descripcion: "Qué lleva", precio: 65, sabores: ["Café", "Chocolate", "Fresa"], color: "--pink", foto: "fotos/producto.jpg" },
+
+     Producto con varias opciones y precio (Snacks, Bebidas preparadas, Cervezas, Aguas frescas, Ensaladas):
+     { nombre: "Nombre del producto", descripcion: "Qué lleva", tamanos: [ { nombre: "Mediana", detalle: "6 pzs.", precio: 50 }, { nombre: "Grande", detalle: "10 pzs.", precio: 80 } ], color: "--pink", foto: "fotos/producto.jpg" },
+
+  2) Cambia el nombre, la descripcion, el precio (o los precios) y la foto.
+  - foto: link directo de la imagen (https://...jpg) o la ruta de un archivo junto a esta página.
+          Si la dejas vacía ("") o el link falla, se muestra el logo en su lugar.
+  - precio: solo el número, sin $ (por ejemplo 75 o 49.50).
+  - sabores: la lista de sabores entre corchetes y comillas. Se ven en la tarjeta y el cliente elige uno al agregar.
+  - tamanos: las opciones del producto, cada una con su nombre, su precio y un detalle (lo que trae, por ejemplo "6 pzs.").
+             Pon las que ocupes: en Cervezas, por ejemplo, "1 litro", "1.2 litros", "473 ml" y "710 ml".
+             El detalle se ve en la ventanita que aparece al agregar al pedido; puede ir vacío ("").
+             Si pones UNA sola opción (por ejemplo "Tamaño único"), no pregunta el tamaño: se agrega directo (en Snacks con salsa, pregunta solo la salsa).
+  - sinSalsa: true  → en Snacks, ese producto pregunta solo el tamaño y no la salsa (ejemplo: papas a la francesa).
+  - notaPrecio: "Precio por 1 litro"  → texto pequeño que aparece debajo del precio.
+  - Cervezas: marcas: ["Victoria", "Corona"] son las cervezas que se preguntan; escarchados: ["Miguelito", "Tajín", "Ajonjolí", "Los tres tipos"] es el escarchado que se pregunta (si lo quitas, no pregunta escarchado).
+  - alcohol: true  → en Bebidas con sabores, el producto además pregunta si la quiere con alcohol y cuántas onzas (ejemplo: smoothie especial).
+  - color: el color neón de la tarjeta: --pink  --cyan  --green  --yellow  --orange  --purple
+  - No uses comillas dobles (") dentro de los textos.
+  - Para quitar un producto, borra su línea completa.
+  - Para crear otra sección, copia una completa, por ejemplo:  "Postres": [ ...productos... ],
+
+  CÓMO SE AGREGA CADA CATEGORÍA AL PEDIDO (se configura en CAT_MODE, más abajo)
+  - Hamburguesas: el precio es SIN complementos. Al agregar, pregunta si quiere complementos (se suman al precio) y si quiere quitar algún
+    ingrediente (observaciones, opcional; si no escribe nada se manda como "Con todo"). Las observaciones viajan junto a esa hamburguesa en el WhatsApp.
+  - Snacks, Cervezas, Aguas frescas y Ensaladas: se ven todos los precios. Al agregar, pregunta cuál opción quiere.
+  - Bebidas preparadas: se ven los precios SIN alcohol. Al agregar, pregunta el tamaño, si la quiere con o sin alcohol
+    y, si es con alcohol, cuántas onzas (cada onza cuesta lo que diga ALCOHOL.precio).
+  - Bebidas: al agregar, pregunta de qué sabor la quiere (los productos de Bebidas sin "sabores" se agregan directo).
+*/
+var MENU = {
+  "Hamburguesas": [
+    { nombre: "Hamburguesa sencilla", descripcion: "Carne de res con queso amarillo, lechuga, jitomate y chiles en rajas.", precio: 60, color: "--orange", foto: "" },
+    { nombre: "Hamburguesa de pollo tipo boneless", descripcion: "Pechuga de pollo tipo boneless con queso manchego gratinado, lechuga, jitomate y chiles en rajas.", precio: 70, color: "--yellow", foto: "" },
+    { nombre: "Hamburguesa tocino", descripcion: "Carne de res con queso amarillo, tocino, lechuga, jitomate y chiles en rajas.", precio: 75, color: "--pink", foto: "" },
+    { nombre: "Hamburguesa manchego", descripcion: "Carne de res con queso manchego gratinado y amarillo, lechuga, jitomate y chiles en rajas.", precio: 75, color: "--cyan", foto: "" },
+    { nombre: "Hamburguesa doble carne", descripcion: "Doble carne de res con queso amarillo, lechuga, jitomate y chiles en rajas.", precio: 90, color: "--purple", foto: "" },
+    { nombre: "Hamburguesa hawaiana", descripcion: "Carne de res con piña, queso amarillo, jamón, lechuga, jitomate y chiles en rajas.", precio: 80, color: "--green", foto: "" },
+    { nombre: "Hamburguesa especial", descripcion: "Carne de res con queso amarillo, piña, jamón, tocino, queso manchego, salchicha, lechuga, jitomate y chiles en rajas.", precio: 100, color: "--orange", foto: "" },
+    { nombre: "Hamburguesa 3 quesos", descripcion: "Carne de res con queso amarillo, queso manchego y queso Oaxaca, lechuga, jitomate y chiles en rajas.", precio: 80, color: "--yellow", foto: "" },
+    { nombre: "Hamburguesa del barrio", descripcion: "2 especiales en una sola hamburguesa.", precio: 160, color: "--pink", foto: "" },
+  ],
+  "Snacks": [
+    { nombre: "Alitas", descripcion: "Alitas de pollo marinadas, bañadas en la salsa de tu elección, acompañadas de papas a la francesa y vegetales (zanahoria y apio).", tamanos: [ { nombre: "Mediana", detalle: "6 piezas", precio: 90 }, { nombre: "Grande", detalle: "10 piezas", precio: 120 } ], color: "--pink", foto: "" },
+    { nombre: "Costillas", descripcion: "Costillas de puerco marinadas, bañadas en la salsa de tu elección, acompañadas de papas a la francesa y vegetales (zanahoria y apio).", tamanos: [ { nombre: "Mediana", detalle: "350 gramos", precio: 125 }, { nombre: "Grande", detalle: "500 gramos", precio: 145 } ], color: "--orange", foto: "" },
+    { nombre: "Boneless", descripcion: "Trozos de pechuga de pollo empanizados, bañados en la salsa de tu elección, acompañados de papas a la francesa y vegetales frescos (zanahoria y apio).", tamanos: [ { nombre: "Mediana", detalle: "6 piezas", precio: 100 }, { nombre: "Grande", detalle: "10 piezas", precio: 125 } ], color: "--yellow", foto: "" },
+    { nombre: "Boneless manchego", descripcion: "Trozos de pechuga de pollo empanizados con queso manchego gratinado, bañados en la salsa de tu elección, acompañados de papas a la francesa y vegetales frescos (zanahoria y apio).", tamanos: [ { nombre: "Mediana", detalle: "6 piezas", precio: 115 }, { nombre: "Grande", detalle: "10 piezas", precio: 140 } ], color: "--cyan", foto: "" },
+    { nombre: "De todo un poco", descripcion: "Alitas, boneless y costillas bañados en la salsa de tu elección, acompañados de papas a la francesa y vegetales frescos (zanahoria y apio).", tamanos: [ { nombre: "Mediana", detalle: "6 piezas", precio: 115 }, { nombre: "Grande", detalle: "10 piezas", precio: 135 } ], color: "--purple", foto: "" },
+    { nombre: "Papas a la francesa", descripcion: "Acompañadas con queso y catsup.", tamanos: [ { nombre: "Mediana", detalle: "", precio: 55 }, { nombre: "Grande", detalle: "", precio: 65 } ], sinSalsa: true, color: "--yellow", foto: "" },
+    { nombre: "Salchipapas", descripcion: "Papas a la francesa acompañadas con salchichas fritas, catsup, salsa Valentina y queso.", tamanos: [ { nombre: "Tamaño único", detalle: "", precio: 75 } ], sinSalsa: true, color: "--green", foto: "" },
+    { nombre: "Papas a la francesa con fajitas de pollo tipo boneless", descripcion: "Papas a la francesa acompañadas con queso y catsup, y fajitas de pollo tipo boneless con la salsa de tu elección.", tamanos: [ { nombre: "Tamaño único", detalle: "", precio: 90 } ], color: "--pink", foto: "" },
+  ],
+  "Bebidas preparadas": [
+    { nombre: "Paloma", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 70 } ], color: "--cyan", foto: "" },
+    { nombre: "Paloma sabor fresa", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 55 }, { nombre: "1 litro", detalle: "", precio: 75 } ], color: "--pink", foto: "" },
+    { nombre: "Paloma sabor sandía", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 55 }, { nombre: "1 litro", detalle: "", precio: 75 } ], color: "--green", foto: "" },
+    { nombre: "Mojito tradicional", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 70 } ], color: "--green", foto: "" },
+    { nombre: "Mojito de fresa", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 60 }, { nombre: "1 litro", detalle: "", precio: 80 } ], color: "--pink", foto: "" },
+    { nombre: "Mojito frutos rojos", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 60 }, { nombre: "1 litro", detalle: "", precio: 80 } ], color: "--purple", foto: "" },
+    { nombre: "Mojito de piña", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 60 }, { nombre: "1 litro", detalle: "", precio: 80 } ], color: "--yellow", foto: "" },
+    { nombre: "Mojito de coco", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 60 }, { nombre: "1 litro", detalle: "", precio: 80 } ], color: "--cyan", foto: "" },
+    { nombre: "Azulito", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 70 } ], color: "--cyan", foto: "" },
+    { nombre: "Piña colada", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 60 }, { nombre: "1 litro", detalle: "", precio: 80 } ], color: "--yellow", foto: "" },
+    { nombre: "Ultravioleta", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 70 } ], color: "--purple", foto: "" },
+    { nombre: "Cantarito", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 70 } ], color: "--orange", foto: "" },
+    { nombre: "Sangría agua mineral rusa", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 40 }, { nombre: "1 litro", detalle: "", precio: 60 } ], color: "--pink", foto: "" },
+  ],
+  "Bebidas": [
+    { nombre: "Capuchino", descripcion: "Es caliente.", precio: 40, sabores: ["Capuchino original", "Moca", "Vainilla"], color: "--orange", foto: "" },
+    { nombre: "Frappé", descripcion: "", precio: 65, sabores: ["Café", "Chocolate", "Fresa", "Oreo", "Cajeta"], color: "--purple", foto: "" },
+    { nombre: "Frappé de pay de limón", descripcion: "", precio: 75, color: "--green", foto: "" },
+    { nombre: "Frappé de mazapán", descripcion: "", precio: 75, color: "--pink", foto: "" },
+    { nombre: "Café frío", descripcion: "Lleva hielo.", precio: 40, sabores: ["Capuchino original", "Moca", "Vainilla"], color: "--cyan", foto: "" },
+    { nombre: "Smoothies", descripcion: "", precio: 65, sabores: ["Fresa", "Piña", "Frutos rojos", "Cereza", "Limón"], color: "--pink", foto: "" },
+    { nombre: "Smoothie especial", descripcion: "", precio: 70, sabores: ["Coco", "Piña colada"], alcohol: true, color: "--green", foto: "" },
+    { nombre: "Peñafieles", descripcion: "", notaPrecio: "Precio por 1 litro", precio: 60, sabores: ["Limón", "Fresa", "Naranja", "Toronja"], color: "--cyan", foto: "" },
+  ],
+  "Cervezas": [
+    { nombre: "Cerillitos", descripcion: "Cerveza de lata, Victoria, Corona o Tecate, escarchada con chamoy y con miguelito, tajín o ajonjolí.", tamanos: [ { nombre: "473 ml", detalle: "", precio: 50 }, { nombre: "710 ml", detalle: "", precio: 60 } ], marcas: ["Victoria", "Corona", "Tecate"], escarchados: ["Miguelito", "Tajín", "Ajonjolí", "Los tres tipos"], color: "--yellow", foto: "" },
+    { nombre: "Michelada", descripcion: "Cerveza Victoria o Corona, limón con sal, escarchado con chamoy y con miguelito, tajín o ajonjolí.", tamanos: [ { nombre: "1 litro", detalle: "", precio: 75 }, { nombre: "1 litro 200 ml", detalle: "", precio: 85 } ], marcas: ["Victoria", "Corona"], escarchados: ["Miguelito", "Tajín", "Ajonjolí", "Los tres tipos"], color: "--pink", foto: "" },
+    { nombre: "Cubana", descripcion: "Cerveza Victoria o Corona, limón con sal, salsas, escarchado con chamoy y con miguelito, tajín o ajonjolí.", tamanos: [ { nombre: "1 litro", detalle: "", precio: 85 }, { nombre: "1 litro 200 ml", detalle: "", precio: 95 } ], marcas: ["Victoria", "Corona"], escarchados: ["Miguelito", "Tajín", "Ajonjolí", "Los tres tipos"], color: "--orange", foto: "" },
+    { nombre: "Cubana con clamato", descripcion: "Cerveza Victoria o Corona, limón con sal, salsas, clamato y escarchado con chamoy y con miguelito, tajín o ajonjolí.", tamanos: [ { nombre: "1 litro", detalle: "", precio: 95 }, { nombre: "1 litro 200 ml", detalle: "", precio: 105 } ], marcas: ["Victoria", "Corona"], escarchados: ["Miguelito", "Tajín", "Ajonjolí", "Los tres tipos"], color: "--purple", foto: "" },
+  ],
+  "Aguas frescas": [
+    { nombre: "Limón con chía", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 35 }, { nombre: "1 litro", detalle: "", precio: 45 } ], color: "--green", foto: "" },
+    { nombre: "Limonada", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 40 }, { nombre: "1 litro", detalle: "", precio: 50 } ], color: "--yellow", foto: "" },
+    { nombre: "Naranjada", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 40 }, { nombre: "1 litro", detalle: "", precio: 50 } ], color: "--orange", foto: "" },
+    { nombre: "Limón con piña", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 40 }, { nombre: "1 litro", detalle: "", precio: 50 } ], color: "--cyan", foto: "" },
+    { nombre: "Pepino con limón", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 40 }, { nombre: "1 litro", detalle: "", precio: 50 } ], color: "--green", foto: "" },
+    { nombre: "Fresa con leche", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 50 }, { nombre: "1 litro", detalle: "", precio: 65 } ], color: "--pink", foto: "" },
+    { nombre: "Limón, piña y apio", descripcion: "", tamanos: [ { nombre: "Medio litro", detalle: "", precio: 45 }, { nombre: "1 litro", detalle: "", precio: 55 } ], color: "--green", foto: "" },
+  ],
+  "Ensaladas": [
+    { nombre: "Ensalada del barrio", descripcion: "Cama de lechuga, pechuga de pollo a la plancha, pepino, queso manchego, manzana, fresa, piña, nuez, arándano, ajonjolí y aderezo ranch.", tamanos: [ { nombre: "Mediana", detalle: "", precio: 100 }, { nombre: "Grande", detalle: "", precio: 120 } ], color: "--green", foto: "" },
+  ]
+};
+
+/* Salsas de los Snacks (el cliente elige una después del tamaño). Edita, agrega o quita aquí. */
+var SALSAS = ["Mango habanero", "Búfalo", "BBQ", "Tradicional", "Tamarindo"];
+
+/* Cómo se agrega cada categoría al pedido. Las que no aparecen aquí se agregan directo.
+   "complementos": pregunta si quiere complementos.      "tamanos": pregunta cuál opción quiere (tamaño, litros, ml...).
+   "preparadas": tamaño + con/sin alcohol + onzas.        "sabores": pregunta el sabor. */
+var CAT_MODE = { "Hamburguesas": "complementos", "Snacks": "salsas", "Bebidas preparadas": "preparadas", "Bebidas": "sabores", "Cervezas": "cervezas", "Aguas frescas": "tamanos", "Ensaladas": "tamanos" };
+/* Pregunta que ve el cliente en la ventanita (solo en las categorías de "tamanos" y "sabores") */
+var CAT_ASK = { "Snacks": "¿De qué tamaño lo quieres?", "Bebidas": "¿De qué sabor la quieres?", "Cervezas": "¿Qué presentación quieres?", "Aguas frescas": "¿De qué tamaño la quieres?", "Ensaladas": "¿De qué tamaño la quieres?" };
+/* Complementos de las hamburguesas: lo que se suma al precio y qué incluyen */
+var COMP = { precio: 15, texto: 'papas a la francesa y vegetales frescos (zanahoria y apio)', corto: 'papas a la francesa y vegetales' };
+/* Alcohol de las bebidas preparadas: precio de cada onza y máximo de onzas que se pueden pedir */
+var ALCOHOL = { precio: 10, max: 10 };
+/* Máximo de letras en las observaciones de las hamburguesas */
+var OBS_MAX = 120;
+
+/* ============ UTILIDADES ============ */
+function wa(text, num){ return 'https://wa.me/' + (num || CONFIG.whatsapp) + '?text=' + encodeURIComponent(text); }
+function obsClean(t){ return String(t || '').replace(/\s+/g, ' ').trim().slice(0, OBS_MAX); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* WhatsApp en todos los botones */
+document.querySelectorAll('[data-wa]').forEach(function(a){
+  a.href = wa(a.getAttribute('data-wa'));
+});
+
+/* ============ ABRIR WHATSAPP ============ */
+/* En celular intenta abrir directo la app de WhatsApp; si no se puede, usa el enlace web. */
+function waApp(text, num){ return 'whatsapp://send?phone=' + (num || CONFIG.whatsapp) + '&text=' + encodeURIComponent(text); }
+var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+function openWA(text, num){
+  var web = wa(text, num);
+  if (!isMobile){
+    var w = window.open(web, '_blank');
+    if (w) w.opener = null; else location.href = web;
+    return;
+  }
+  var left = false;
+  function mark(){ left = true; }
+  function vis(){ if (document.hidden) left = true; }
+  window.addEventListener('pagehide', mark);
+  window.addEventListener('blur', mark);
+  document.addEventListener('visibilitychange', vis);
+  location.href = waApp(text, num);
+  setTimeout(function(){
+    window.removeEventListener('pagehide', mark);
+    window.removeEventListener('blur', mark);
+    document.removeEventListener('visibilitychange', vis);
+    if (!left) location.href = web;
+  }, 2000);
+}
+
+/* Aviso antes de ir a WhatsApp (los botones "Pedir" de cada producto van directo) */
+var dlg = document.getElementById('askWa'), pending = null, root0 = document.documentElement;
+function closeAsk(){ if (dlg.open) dlg.close(); root0.classList.remove('modal-on'); }
+function askWA(text, num){
+  pending = { text: text, num: num };
+  if (typeof dlg.showModal !== 'function'){ openWA(text, num); return; }
+  dlg.showModal(); root0.classList.add('modal-on');
+}
+document.getElementById('askMenu').addEventListener('click', function(){ closeAsk(); document.getElementById('menu').scrollIntoView(); });
+document.getElementById('askGo').addEventListener('click', function(){ closeAsk(); if (pending) openWA(pending.text, pending.num); });
+document.getElementById('askX').addEventListener('click', closeAsk);
+dlg.addEventListener('click', function(e){ if (e.target === dlg) closeAsk(); });
+dlg.addEventListener('close', function(){ root0.classList.remove('modal-on'); });
+document.addEventListener('click', function(e){
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest('a[data-wa]'); if (!a) return;
+  e.preventDefault();
+  var text = a.getAttribute('data-wa'), num = a.getAttribute('data-num') || '';
+  if (a.hasAttribute('data-direct')) openWA(text, num); else askWA(text, num);
+});
+
+/* ============ MENÚ ============ */
+var tabsEl = document.getElementById('tabs'), gridEl = document.getElementById('grid');
+var cats = Object.keys(MENU), current = cats[0];
+var PRODUCTS = {}, cart = {};   /* cart: línea del pedido -> cantidad. La línea es el id del producto, o id@@opción si hay que elegir algo */
+cats.forEach(function(c){ MENU[c].forEach(function(p){ var id = c + '||' + p.nombre; while (PRODUCTS[id]) id += '*'; p._id = id; p._cat = c; PRODUCTS[id] = p; }); });
+
+/* ---- cómo se agrega cada producto ---- */
+function price(p){ var n = Number(p.precio); return isFinite(n) ? n : 0; }
+function r2(n){ return Math.round(n * 100) / 100; }
+function modeOf(p){
+  var m = CAT_MODE[p._cat];
+  if (m === 'cervezas' && !(p.marcas && p.marcas.length)) m = 'tamanos';   /* cerveza sin marcas: solo pregunta la presentación */
+  if (m === 'salsas' && p.sinSalsa) m = 'tamanos';   /* producto de Snacks sin pregunta de salsa */
+  if ((m === 'tamanos' || m === 'salsas' || m === 'cervezas' || m === 'preparadas') && p.tamanos && p.tamanos.length) return m;
+  if (m === 'sabores' && p.alcohol && p.sabores && p.sabores.length) return 'saboralc';
+  if (m === 'sabores' && p.sabores && p.sabores.length) return 'sabores';
+  if (m === 'complementos') return 'complementos';
+  return 'normal';
+}
+function variantKeys(p){
+  var m = modeOf(p), out = [];
+  if (m === 'complementos') return ['sin', 'con'];
+  if (m === 'tamanos') return p.tamanos.map(function(t, i){ return String(i); });
+  if (m === 'salsas'){ p.tamanos.forEach(function(t, i){ SALSAS.forEach(function(s, j){ out.push(i + '-' + j); }); }); return out; }
+  if (m === 'cervezas'){ p.tamanos.forEach(function(t, i){ p.marcas.forEach(function(b, j){ for (var k = 0; k < Math.max(1, (p.escarchados || []).length); k++) out.push(i + '-' + j + '-' + k); }); }); return out; }
+  if (m === 'saboralc'){ p.sabores.forEach(function(f, i){ for (var oz = 0; oz <= ALCOHOL.max; oz++) out.push(i + '-' + oz); }); return out; }
+  if (m === 'sabores') return p.sabores.map(function(f, i){ return String(i); });
+  if (m === 'preparadas'){ p.tamanos.forEach(function(t, i){ for (var oz = 0; oz <= ALCOHOL.max; oz++) out.push(i + '-' + oz); }); return out; }
+  return [''];
+}
+function mk(id, vk){ return vk === '' ? id : id + '@@' + vk; }
+function splitKey(k){ var i = k.lastIndexOf('@@'); return i < 0 ? { id: k, vk: '' } : { id: k.slice(0, i), vk: k.slice(i + 2) }; }
+/* datos de una línea del pedido: producto, texto de la opción elegida y precio por unidad (null si ya no existe) */
+function lineOf(k){
+  var s = splitKey(k), p = PRODUCTS[s.id]; if (!p) return null;
+  var m = modeOf(p);
+  if (m === 'complementos'){
+    /* la opción es "sin" o "con" y, si el cliente escribió observaciones, va después de una ~ (texto codificado) */
+    var qh = /^(sin|con)(?:~([\s\S]*))?$/.exec(s.vk); if (!qh) return null;
+    var nota = ''; if (qh[2]){ try { nota = obsClean(decodeURIComponent(qh[2])); } catch(e){ return null; } }
+    return { p: p, label: qh[1] === 'con' ? 'Con complementos: ' + COMP.corto : 'Sin complementos', obs: nota || 'Con todo', unit: qh[1] === 'con' ? r2(price(p) + COMP.precio) : price(p) };
+  }
+  if (m === 'tamanos'){
+    var t = /^\d+$/.test(s.vk) ? p.tamanos[Number(s.vk)] : null; if (!t) return null;
+    return { p: p, label: t.nombre + (t.detalle ? ' · ' + t.detalle : ''), unit: Number(t.precio) || 0 };
+  }
+  if (m === 'salsas'){
+    var qs = /^(\d+)-(\d+)$/.exec(s.vk), ts = qs ? p.tamanos[Number(qs[1])] : null, sa = qs ? SALSAS[Number(qs[2])] : null;
+    if (!ts || !sa) return null;
+    return { p: p, label: ts.nombre + (ts.detalle ? ' · ' + ts.detalle : '') + ' · Salsa: ' + sa, unit: Number(ts.precio) || 0 };
+  }
+  if (m === 'cervezas'){
+    var qc = /^(\d+)-(\d+)-(\d+)$/.exec(s.vk), escs = p.escarchados || [], tc = qc ? p.tamanos[Number(qc[1])] : null, bc = qc ? p.marcas[Number(qc[2])] : null, ec = qc ? (escs.length ? escs[Number(qc[3])] : (Number(qc[3]) === 0 ? '' : undefined)) : undefined;
+    if (!tc || !bc || ec === undefined) return null;
+    return { p: p, label: tc.nombre + ' · ' + bc + (ec ? ' · Escarchado: ' + ec : ''), unit: Number(tc.precio) || 0 };
+  }
+  if (m === 'saboralc'){
+    var qa = /^(\d+)-(\d+)$/.exec(s.vk), fa = qa ? p.sabores[Number(qa[1])] : null, oa = qa ? Number(qa[2]) : 0;
+    if (fa === null || fa === undefined || oa > ALCOHOL.max) return null;
+    return { p: p, label: 'Sabor: ' + fa + ' · ' + (oa ? 'Con alcohol: ' + oa + (oa === 1 ? ' onza' : ' onzas') : 'Sin alcohol'), unit: r2(price(p) + oa * ALCOHOL.precio) };
+  }
+  if (m === 'sabores'){
+    var f = /^\d+$/.test(s.vk) ? p.sabores[Number(s.vk)] : null; if (f === undefined || f === null) return null;
+    return { p: p, label: 'Sabor: ' + f, unit: price(p) };
+  }
+  if (m === 'preparadas'){
+    var q = /^(\d+)-(\d+)$/.exec(s.vk), tp = q ? p.tamanos[Number(q[1])] : null, oz = q ? Number(q[2]) : 0;
+    if (!tp || oz > ALCOHOL.max) return null;
+    return { p: p, label: tp.nombre + ' · ' + (oz ? 'Con alcohol: ' + oz + (oz === 1 ? ' onza' : ' onzas') : 'Sin alcohol'), unit: r2((Number(tp.precio) || 0) + oz * ALCOHOL.precio) };
+  }
+  return s.vk === '' ? { p: p, label: '', unit: price(p) } : null;
+}
+
+function renderTabs(){
+  tabsEl.innerHTML = cats.map(function(c){
+    return '<button class="tab" role="tab" type="button" data-c="' + c + '" aria-selected="' + (c === current) + '" tabindex="' + (c === current ? 0 : -1) + '">' + c + '</button>';
+  }).join('');
+}
+function fmtPrice(n){
+  n = Number(n); if (!isFinite(n)) return '$—';
+  return n === 0 ? 'Gratis' : '$' + (n % 1 === 0 ? n : n.toFixed(2));
+}
+function priceHTML(p){
+  var m = modeOf(p);
+  if (m === 'tamanos' || m === 'salsas' || m === 'cervezas' || m === 'preparadas')
+    return '<div class="price"><div class="tiers">' + p.tamanos.map(function(t){ return '<span><small>' + esc(t.nombre) + '</small><b>' + fmtPrice(t.precio) + '</b></span>'; }).join('') + '</div>' +
+      (m === 'preparadas' ? '<small class="pnote">Precios sin alcohol</small>' : '') + '</div>';
+  return '<div class="price"><b>' + fmtPrice(p.precio) + '</b>' + (m === 'complementos' ? '<small class="pnote">Precio sin complementos</small>' : m === 'saboralc' ? '<small class="pnote">Precio sin alcohol</small>' : p.notaPrecio ? '<small class="pnote">' + esc(p.notaPrecio) + '</small>' : '') + '</div>';
+}
+function renderGrid(){
+  gridEl.innerHTML = MENU[current].map(function(p, k){
+    var foto = p.foto ? esc(p.foto) : 'logo-delicias.webp';
+    return '<article class="card" data-id="' + esc(p._id) + '" style="--c:var(' + (p.color || '--pink') + ');--i:' + k + '">' +
+      '<span class="inbag" aria-hidden="true"></span><div class="media"><img' + (p.foto ? '' : ' class="ph"') + ' src="' + foto + '" alt="' + esc(p.nombre) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.className=\'ph\';this.src=\'logo-delicias.webp\'"></div>' +
+      '<div class="card-body"><h3>' + esc(p.nombre) + '</h3>' + (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') +
+      (modeOf(p) === 'sabores' || modeOf(p) === 'saboralc' ? '<p class="flav"><b>Sabores:</b> ' + p.sabores.map(esc).join(', ') + '</p>' : '') +
+      '<div class="buy">' + priceHTML(p) +
+      '<button class="btn btn-pink btn-sm add" type="button" data-id="' + esc(p._id) + '">+ Agregar a mi pedido</button></div></div></article>';
+  }).join('') || '<p class="mini" style="padding:12px 4px">Próximamente.</p>';
+  updateBadges();
+  gridEl.scrollLeft = 0; gridHint();
+}
+tabsEl.addEventListener('click', function(e){
+  var b = e.target.closest('.tab'); if (!b) return;
+  current = b.getAttribute('data-c'); renderTabs(); renderGrid();
+  tabsEl.querySelector('[aria-selected="true"]').focus({preventScroll:true});
+});
+tabsEl.addEventListener('keydown', function(e){
+  var i = cats.indexOf(current);
+  if (e.key === 'ArrowRight') i = (i + 1) % cats.length;
+  else if (e.key === 'ArrowLeft') i = (i - 1 + cats.length) % cats.length;
+  else return;
+  e.preventDefault(); current = cats[i]; renderTabs(); renderGrid();
+  tabsEl.querySelector('[aria-selected="true"]').focus();
+});
+var gPrev = document.getElementById('gridPrev'), gNext = document.getElementById('gridNext');
+function gridHint(){
+  var max = gridEl.scrollWidth - gridEl.clientWidth;
+  gPrev.classList.toggle('show', gridEl.scrollLeft > 8);
+  gNext.classList.toggle('show', gridEl.scrollLeft < max - 8);
+}
+gridEl.addEventListener('scroll', gridHint, {passive:true});
+window.addEventListener('resize', gridHint); window.addEventListener('load', gridHint);
+[gPrev, gNext].forEach(function(b){ b.addEventListener('click', function(){ gridEl.scrollBy({left: (b === gNext ? 1 : -1) * gridEl.clientWidth * .75, behavior:'smooth'}); }); });
+/* arrastrar con el mouse (en el teléfono se desliza con el dedo) */
+(function(){
+  var down = false, moved = false, sx = 0, sl = 0;
+  gridEl.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+    down = true; moved = false; sx = e.clientX; sl = gridEl.scrollLeft;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5){ moved = true; gridEl.classList.add('drag'); }
+    if (moved) gridEl.scrollLeft = sl - dx;
+  });
+  window.addEventListener('pointerup', function(){
+    if (!down) return; down = false;
+    setTimeout(function(){ moved = false; gridEl.classList.remove('drag'); }, 0);
+  });
+  gridEl.addEventListener('click', function(e){ if (moved){ e.stopPropagation(); e.preventDefault(); } }, true);
+  gridEl.addEventListener('dragstart', function(e){ e.preventDefault(); });
+})();
+var tPrev = document.getElementById('tabPrev'), tNext = document.getElementById('tabNext');
+function tabsHint(){
+  var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+  tPrev.classList.toggle('show', tabsEl.scrollLeft > 8);
+  tNext.classList.toggle('show', tabsEl.scrollLeft < max - 8);
+}
+tabsEl.addEventListener('scroll', tabsHint, {passive:true});
+window.addEventListener('resize', tabsHint); window.addEventListener('load', tabsHint);
+[tPrev, tNext].forEach(function(b){ b.addEventListener('click', function(){ tabsEl.scrollBy({left: (b === tNext ? 1 : -1) * tabsEl.clientWidth * .7, behavior:'smooth'}); }); });
+renderTabs(); renderGrid(); tabsHint();
+
+/* ============ PEDIDO (carrito) ============ */
+var MAX_QTY = 99, CART_KEY = 'db_pedido', CART_TTL = 6 * 3600 * 1000;
+var cartEl = document.getElementById('cart'), cartSheet = document.getElementById('cartSheet'), cartList = document.getElementById('cartList'),
+    cartToggle = document.getElementById('cartToggle'), cartClear = document.getElementById('cartClear'), cartLive = document.getElementById('cartLive'),
+    htmlEl = document.documentElement, focusKey = null, clearTimer;
+function money(n){ return '$' + (n % 1 === 0 ? n : n.toFixed(2)); }
+function lineTotal(unit, q){ return Math.round(unit * q * 100) / 100; }
+function keysOf(p){
+  if (modeOf(p) === 'complementos') return Object.keys(cart).filter(function(k){ return cart[k] && splitKey(k).id === p._id; });
+  return variantKeys(p).map(function(vk){ return mk(p._id, vk); }).filter(function(k){ return cart[k]; });
+}
+function orderedKeys(){ var out = []; cats.forEach(function(c){ MENU[c].forEach(function(p){ keysOf(p).forEach(function(k){ out.push(k); }); }); }); return out; }
+function cartCount(){ return Object.keys(cart).reduce(function(n, k){ return n + cart[k]; }, 0); }
+function cartTotal(){ return Math.round(Object.keys(cart).reduce(function(t, k){ var l = lineOf(k); return l ? t + lineTotal(l.unit, cart[k]) : t; }, 0) * 100) / 100; }
+function qtyOf(p){ return keysOf(p).reduce(function(n, k){ return n + cart[k]; }, 0); }
+function saveCart(){ try { if (cartCount()) localStorage.setItem(CART_KEY, JSON.stringify({ t: Date.now(), items: cart })); else localStorage.removeItem(CART_KEY); } catch(e){} }
+function loadCart(){
+  try {
+    var s = JSON.parse(localStorage.getItem(CART_KEY) || 'null');
+    if (!s || !s.items || Date.now() - s.t > CART_TTL) return;
+    Object.keys(s.items).forEach(function(k){ var q = Math.floor(Number(s.items[k])); if (lineOf(k) && q > 0) cart[k] = Math.min(q, MAX_QTY); });
+  } catch(e){}
+}
+function updateBadges(){
+  gridEl.querySelectorAll('.card').forEach(function(c){ var p = PRODUCTS[c.getAttribute('data-id')], q = p ? qtyOf(p) : 0; c.querySelector('.inbag').textContent = q ? '×' + q + ' en tu pedido' : ''; });
+}
+function setCart(open){
+  open = !!open && cartCount() > 0;
+  cartEl.classList.toggle('open', open);
+  htmlEl.classList.toggle('cart-open', open);
+  cartToggle.setAttribute('aria-expanded', open);
+  document.getElementById('cartAct').textContent = open ? 'seguir viendo menu' : 'Ver mi pedido';
+}
+function resetClear(){ clearTimeout(clearTimer); cartClear.classList.remove('sure'); cartClear.textContent = 'Vaciar pedido'; }
+function renderCart(){
+  var n = cartCount(), keys = orderedKeys(), t = money(cartTotal());
+  cartEl.hidden = !n;
+  htmlEl.classList.toggle('has-cart', n > 0);
+  if (!n) setCart(false);
+  resetClear();
+  document.getElementById('cartCount').textContent = n;
+  document.getElementById('cartLabel').textContent = 'Tu pedido · ' + n + (n === 1 ? ' producto' : ' productos');
+  document.getElementById('cartTotal').textContent = t;
+  document.getElementById('cartTotal2').textContent = t;
+  cartList.innerHTML = keys.map(function(k){
+    var l = lineOf(k), q = cart[k], nm = esc(l.p.nombre), full = nm + (l.label ? ' (' + esc(l.label) + ')' : '');
+    return '<li class="ci" data-id="' + esc(k) + '"><div class="ci-top"><span class="ci-nm"><b>' + nm + '</b>' + (l.label ? '<small class="ci-var">' + esc(l.label) + '</small>' : '') + (l.obs ? '<small class="ci-var ci-obs">Observaciones: ' + esc(l.obs) + '</small>' : '') + '</span><b class="ci-sub">' + fmtPrice(lineTotal(l.unit, q)) + '</b></div>' +
+      '<div class="ci-bot"><div class="step" role="group" aria-label="Cantidad de ' + full + '"><button type="button" data-act="dec" aria-label="Quitar uno de ' + full + '"' + (q <= 1 ? ' disabled' : '') + '>−</button><output>' + q + '</output><button type="button" data-act="inc" aria-label="Agregar uno más de ' + full + '"' + (q >= MAX_QTY ? ' disabled' : '') + '>+</button></div>' +
+      '<small class="ci-unit">' + (l.unit === 0 ? 'Gratis' : fmtPrice(l.unit) + ' c/u') + '</small>' +
+      '<button type="button" class="ci-rm" data-act="rm" aria-label="Quitar ' + full + ' del pedido"><svg aria-hidden="true"><use href="#i-trash"/></svg>Quitar</button></div></li>';
+  }).join('');
+  if (focusKey && n){
+    var rows = Array.prototype.slice.call(cartList.children), row = rows.filter(function(r){ return r.getAttribute('data-id') === focusKey.id; })[0], b;
+    if (row) b = row.querySelector('[data-act="' + focusKey.act + '"]:not(:disabled)') || row.querySelector('[data-act]:not(:disabled)');
+    else if (rows.length) b = rows[Math.min(focusKey.idx, rows.length - 1)].querySelector('[data-act="rm"]');
+    if (b) b.focus();
+  }
+  focusKey = null;
+}
+function setQty(k, q){
+  q = Math.max(0, Math.min(MAX_QTY, q));
+  if (q) cart[k] = q; else delete cart[k];
+  saveCart(); renderCart(); updateBadges();
+}
+function bump(){ cartSheet.classList.remove('bump'); void cartSheet.offsetWidth; cartSheet.classList.add('bump'); }
+function buildMsg(){
+  var L = ['Hola, quiero hacer este pedido:'], all = orderedKeys();
+  cats.forEach(function(c){
+    var rows = all.filter(function(k){ return PRODUCTS[splitKey(k).id]._cat === c; });
+    if (!rows.length) return;
+    L.push('', '*' + c + '*');
+    rows.forEach(function(k){ var l = lineOf(k); L.push('• ' + cart[k] + ' x ' + l.p.nombre + (l.label ? ' (' + l.label + ')' : '') + ' — ' + fmtPrice(lineTotal(l.unit, cart[k]))); if (l.obs) L.push('   Observaciones: ' + l.obs); });
+  });
+  return L.join('\n');
+}
+
+/* agrega una línea al pedido y avisa en el botón de la tarjeta */
+function addLine(k, b){
+  if ((cart[k] || 0) >= MAX_QTY) return;
+  var l = lineOf(k); if (!l) return;
+  setQty(k, (cart[k] || 0) + 1); bump();
+  cartLive.textContent = l.p.nombre + (l.label ? ' (' + l.label + ')' : '') + ' agregado. Llevas ' + cart[k] + '. Total ' + money(cartTotal()) + '.';
+  if (!b) return;
+  b.classList.add('ok'); b.textContent = '✓ Agregado a tu pedido';
+  clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('ok'); b.textContent = '+ Agregar a mi pedido'; }, 1000);
+}
+
+/* ---- ventanita de opciones: complementos, tamaño / presentación, sabor, o bebida preparada ---- */
+var optDlg = document.getElementById('optDlg'), optP = null, optB = null, prep = null;
+var optTitle = document.getElementById('optTitle'), optLead = document.getElementById('optLead'), optNote = document.getElementById('optNote'), optActs = document.getElementById('optActs');
+function closeOpt(){ if (optDlg.open) optDlg.close(); else optDlg.removeAttribute('open'); root0.classList.remove('modal-on'); }
+function showNote(html){ optNote.innerHTML = html || ''; optNote.hidden = !html; }
+function prepTotal(){ var base = modeOf(optP) === 'saboralc' ? price(optP) : (Number(optP.tamanos[prep.size].precio) || 0); return r2(base + (prep.alc === 'con' ? prep.oz * ALCOHOL.precio : 0)); }
+/* bebida preparada: actualiza lo que se ve según lo que el cliente ya eligió */
+function syncPrep(){
+  var ready = prep.size !== null && !!prep.alc, go = document.getElementById('optGo');
+  document.getElementById('optOz').hidden = prep.alc !== 'con';
+  document.getElementById('optOzN').textContent = prep.oz;
+  document.getElementById('optOzP').textContent = '+' + money(r2(prep.oz * ALCOHOL.precio));
+  optActs.querySelector('[data-oz="-1"]').disabled = prep.oz <= 1;
+  optActs.querySelector('[data-oz="1"]').disabled = prep.oz >= ALCOHOL.max;
+  go.disabled = !ready;
+  go.textContent = ready ? 'Agregar al pedido · ' + money(prepTotal()) : (prep.size === null ? (modeOf(optP) === 'saboralc' ? 'Elige el sabor' : 'Elige el tamaño') : 'Elige con o sin alcohol');
+}
+var cer = null, hb = null;
+function syncHb(){
+  var go = document.getElementById('optGo'), td = document.getElementById('optTodo'), ready = hb.comp !== null;
+  go.disabled = !ready;
+  go.textContent = ready ? 'Agregar al pedido · ' + fmtPrice(hb.comp === 'con' ? r2(price(optP) + COMP.precio) : price(optP)) : 'Elige si quieres complementos';
+  td.classList.toggle('on', hb.todo); td.setAttribute('aria-pressed', hb.todo ? 'true' : 'false');
+}
+function pickSet(leg, name, arr){
+  return '<fieldset class="opt-set"><legend>' + leg + '</legend><div class="opt-choices' + (arr.length === 2 ? ' two' : arr.length === 3 ? ' three' : '') + '">' +
+    arr.map(function(x, i){ return '<label class="opt-pick"><input type="radio" name="' + name + '" value="' + i + '"><span>' + x + '</span></label>'; }).join('') + '</div></fieldset>';
+}
+function syncCer(){
+  var go = document.getElementById('optGo'), ready = cer.size !== null && cer.brand !== null && cer.esc !== null;
+  go.disabled = !ready;
+  go.textContent = ready ? 'Agregar al pedido · ' + fmtPrice(optP.tamanos[cer.size].precio) : (cer.size === null ? 'Elige la presentación' : cer.brand === null ? 'Elige la cerveza' : 'Elige el escarchado');
+}
+var salSize = 0;
+function showSalsas(){
+  var t = optP.tamanos[salSize];
+  optLead.textContent = '¿Qué salsa quieres para tu snack?';
+  showNote('<b>Tu elección:</b> ' + esc(t.nombre) + (t.detalle ? ' · ' + esc(t.detalle) : '') + ' · ' + fmtPrice(t.precio));
+  optActs.className = 'ask-actions flavs';
+  optActs.innerHTML = SALSAS.map(function(s, i){ return '<button class="btn ' + (i % 2 ? 'btn-pink' : 'btn-cyan') + '" type="button" data-s="' + i + '">' + esc(s) + '</button>'; }).join('') +
+    (optP.tamanos.length > 1 ? '<button class="btn-back" type="button" data-back>← Cambiar tamaño</button>' : '');
+}
+function openOpt(p, btn, again){
+  optP = p; optB = btn; prep = null; cer = null; hb = null;
+  var m = modeOf(p);
+  optTitle.textContent = p.nombre;
+  optActs.className = 'ask-actions';
+  if (m === 'complementos'){
+    hb = { comp: null, todo: false };
+    optLead.textContent = 'Arma tu hamburguesa:';
+    showNote('<b>Nota:</b> por ' + money(COMP.precio) + ' más se agrega a tu hamburguesa ' + esc(COMP.texto) + '.');
+    optActs.className = 'ask-actions prep';
+    optActs.innerHTML =
+      '<fieldset class="opt-set"><legend>¿Quieres complementos?</legend><div class="opt-choices two">' +
+        '<label class="opt-pick"><input type="radio" name="optComp" value="sin"><span>Sin complementos · ' + fmtPrice(price(p)) + '</span></label>' +
+        '<label class="opt-pick"><input type="radio" name="optComp" value="con"><span>Con complementos · ' + fmtPrice(r2(price(p) + COMP.precio)) + '</span></label></div></fieldset>' +
+      '<div class="opt-obs"><label class="opt-obs-t" for="optObs">¿Hay algún ingrediente que NO quieras en tu hamburguesa?</label>' +
+        '<p class="opt-obs-h">Opcional. Escribe aquí los ingredientes que quieres que le quitemos (por ejemplo: sin jitomate, sin chiles en rajas). Si no quieres quitar nada, déjalo vacío o toca "Con todo".</p>' +
+        '<textarea id="optObs" rows="3" maxlength="' + OBS_MAX + '" placeholder="Ej. sin jitomate y sin lechuga" autocomplete="off"></textarea>' +
+        '<button class="opt-todo" type="button" id="optTodo" aria-pressed="false">Con todo</button></div>' +
+      '<button class="btn btn-pink" type="button" id="optGo" disabled></button>';
+    syncHb();
+  } else if (m === 'sabores'){
+    optLead.textContent = CAT_ASK[p._cat] || '¿De qué sabor lo quieres?';
+    showNote('');
+    optActs.className = 'ask-actions flavs';
+    optActs.innerHTML = p.sabores.map(function(f, i){
+      return '<button class="btn ' + (i % 2 ? 'btn-pink' : 'btn-cyan') + '" type="button" data-v="' + i + '">' + esc(f) + '</button>';
+    }).join('');
+  } else if (m === 'preparadas' || m === 'saboralc'){
+    prep = { size: null, alc: null, oz: 1 };
+    var pickLeg = m === 'saboralc' ? 'Sabor' : 'Tamaño',
+        pickArr = m === 'saboralc' ? p.sabores.map(function(f){ return esc(f); }) : p.tamanos.map(function(t){ return esc(t.nombre) + ' · ' + fmtPrice(t.precio); });
+    optLead.textContent = 'Arma tu bebida:';
+    showNote('<b>Nota:</b> el precio de la bebida es <b>sin alcohol</b>. Cada onza de alcohol cuesta ' + money(ALCOHOL.precio) + ' más.');
+    optActs.className = 'ask-actions prep';
+    optActs.innerHTML =
+      '<fieldset class="opt-set"><legend>' + pickLeg + '</legend><div class="opt-choices' + (pickArr.length === 2 ? ' two' : '') + '">' +
+        pickArr.map(function(x, i){ return '<label class="opt-pick"><input type="radio" name="optSize" value="' + i + '"><span>' + x + '</span></label>'; }).join('') + '</div></fieldset>' +
+      '<fieldset class="opt-set"><legend>¿Con alcohol o sin alcohol?</legend><div class="opt-choices two">' +
+        '<label class="opt-pick"><input type="radio" name="optAlc" value="sin"><span>Sin alcohol</span></label>' +
+        '<label class="opt-pick"><input type="radio" name="optAlc" value="con"><span>Con alcohol</span></label></div></fieldset>' +
+      '<div class="opt-oz" id="optOz" hidden><span class="opt-oz-t">¿Cuántas onzas de alcohol?</span><div class="opt-oz-row">' +
+        '<div class="step" role="group" aria-label="Onzas de alcohol"><button type="button" data-oz="-1" aria-label="Una onza menos">−</button><output id="optOzN" aria-live="polite">1</output><button type="button" data-oz="1" aria-label="Una onza más">+</button></div>' +
+        '<span class="opt-oz-p" id="optOzP"></span></div></div>' +
+      '<button class="btn btn-pink" type="button" id="optGo" disabled>Elige el tamaño</button>';
+    syncPrep();
+  } else if (m === 'cervezas'){
+    var cEsc = p.escarchados || [];
+    cer = { size: null, brand: null, esc: cEsc.length ? null : 0 };
+    optLead.textContent = 'Arma tu cerveza:';
+    showNote('');
+    optActs.className = 'ask-actions prep';
+    optActs.innerHTML = pickSet('Presentación', 'optSize', p.tamanos.map(function(t){ return esc(t.nombre) + ' · ' + fmtPrice(t.precio); })) +
+      pickSet('¿Qué cerveza quieres?', 'optBrand', p.marcas.map(function(x){ return esc(x); })) +
+      (cEsc.length ? pickSet('¿Qué escarchado quieres?', 'optEsc', cEsc.map(function(x){ return esc(x); })) : '') +
+      '<button class="btn btn-pink" type="button" id="optGo" disabled></button>';
+    syncCer();
+  } else if (m === 'salsas' && p.tamanos.length === 1){
+    salSize = 0; showSalsas();   /* un solo tamaño: va directo a la salsa */
+  } else {
+    optLead.textContent = CAT_ASK[p._cat] || '¿Cuál opción quieres?';
+    showNote(p.tamanos.some(function(t){ return t.detalle; }) ?
+      '<b>Así se diferencian:</b><ul class="opt-list">' + p.tamanos.map(function(t){
+        return '<li><span>' + esc(t.nombre) + (t.detalle ? ' · ' + esc(t.detalle) : '') + '</span><em>' + fmtPrice(t.precio) + '</em></li>';
+      }).join('') + '</ul>' : '');
+    optActs.innerHTML = p.tamanos.map(function(t, i){
+      return '<button class="btn ' + (i % 2 ? 'btn-pink' : 'btn-cyan') + '" type="button" data-v="' + i + '">' + esc(t.nombre) + ' · ' + fmtPrice(t.precio) + '</button>';
+    }).join('');
+  }
+  if (again) return;
+  if (typeof optDlg.showModal === 'function') optDlg.showModal(); else optDlg.setAttribute('open', '');
+  root0.classList.add('modal-on');
+}
+optActs.addEventListener('change', function(e){
+  if (hb && e.target.name === 'optComp'){ hb.comp = e.target.value; syncHb(); return; }
+  if (cer && e.target.name){
+    if (e.target.name === 'optSize') cer.size = Number(e.target.value);
+    else if (e.target.name === 'optBrand') cer.brand = Number(e.target.value);
+    else if (e.target.name === 'optEsc') cer.esc = Number(e.target.value);
+    syncCer(); return;
+  }
+  if (!prep || !e.target.name) return;
+  if (e.target.name === 'optSize') prep.size = Number(e.target.value);
+  else if (e.target.name === 'optAlc') prep.alc = e.target.value;
+  syncPrep();
+});
+optActs.addEventListener('input', function(e){
+  if (hb && e.target.id === 'optObs' && hb.todo && e.target.value){ hb.todo = false; syncHb(); }   /* si escribe algo, ya no es "con todo" */
+});
+optActs.addEventListener('click', function(e){
+  if (!optP) return;
+  if (hb && e.target.closest('#optTodo')){
+    hb.todo = !hb.todo; if (hb.todo) document.getElementById('optObs').value = '';   /* "con todo": no se quita nada */
+    syncHb(); return;
+  }
+  var oz = e.target.closest('button[data-oz]');
+  if (oz && prep){ prep.oz = Math.max(1, Math.min(ALCOHOL.max, prep.oz + Number(oz.getAttribute('data-oz')))); syncPrep(); return; }
+  var go = e.target.closest('#optGo');
+  if (go && hb){
+    if (go.disabled) return;
+    var nota = hb.todo ? '' : obsClean(document.getElementById('optObs').value);
+    var p4 = optP, b4 = optB, vk4 = hb.comp + (nota ? '~' + encodeURIComponent(nota) : '');
+    closeOpt(); addLine(mk(p4._id, vk4), b4); return;
+  }
+  if (go && cer){
+    if (go.disabled) return;
+    var p3 = optP, b3 = optB, vk3 = cer.size + '-' + cer.brand + '-' + cer.esc;
+    closeOpt(); addLine(mk(p3._id, vk3), b3); return;
+  }
+  if (go && prep){
+    if (go.disabled) return;
+    var p1 = optP, b1 = optB, vk = prep.size + '-' + (prep.alc === 'con' ? prep.oz : 0);
+    closeOpt(); addLine(mk(p1._id, vk), b1); return;
+  }
+  if (e.target.closest('[data-back]')){ openOpt(optP, optB, true); return; }
+  var sb = e.target.closest('button[data-s]');
+  if (sb){ var p2 = optP, b2 = optB, z = salSize; closeOpt(); addLine(mk(p2._id, z + '-' + sb.getAttribute('data-s')), b2); return; }
+  var b = e.target.closest('button[data-v]'); if (!b) return;
+  if (modeOf(optP) === 'salsas'){ salSize = Number(b.getAttribute('data-v')); showSalsas(); return; }
+  var p = optP, btn = optB; closeOpt(); addLine(mk(p._id, b.getAttribute('data-v')), btn);
+});
+document.getElementById('optX').addEventListener('click', closeOpt);
+optDlg.addEventListener('click', function(e){ if (e.target === optDlg) closeOpt(); });
+optDlg.addEventListener('close', function(){ root0.classList.remove('modal-on'); });
+
+gridEl.addEventListener('click', function(e){
+  var b = e.target.closest('button.add'); if (!b) return;
+  var p = PRODUCTS[b.getAttribute('data-id')]; if (!p) return;
+  var md = modeOf(p);
+  if (md === 'normal') addLine(mk(p._id, ''), b);
+  else if (md === 'tamanos' && p.tamanos.length === 1) addLine(mk(p._id, '0'), b);   /* una sola opción: no hay nada que preguntar */
+  else openOpt(p, b);
+});
+cartList.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
+  var li = b.closest('.ci'), k = li.getAttribute('data-id'), act = b.getAttribute('data-act');
+  focusKey = { id: k, act: act, idx: Array.prototype.indexOf.call(cartList.children, li) };
+  setQty(k, act === 'inc' ? cart[k] + 1 : act === 'dec' ? cart[k] - 1 : 0);
+});
+cartToggle.addEventListener('click', function(){ setCart(!cartEl.classList.contains('open')); });
+document.getElementById('cartBackdrop').addEventListener('click', function(){ setCart(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && cartEl.classList.contains('open')){ setCart(false); cartToggle.focus(); } });
+document.getElementById('cartSend').addEventListener('click', function(){
+  if (!cartCount()) return;
+  openWA(buildMsg());
+  /* Pedido enviado: ya no se guarda (ni en la página ni al refrescar) */
+  cart = {}; saveCart(); renderCart(); updateBadges();
+  cartLive.textContent = 'Pedido enviado a WhatsApp.';
+});
+cartClear.addEventListener('click', function(){
+  if (cartClear.classList.contains('sure')){ cart = {}; saveCart(); renderCart(); updateBadges(); return; }
+  cartClear.classList.add('sure'); cartClear.textContent = '¿Seguro? Toca otra vez para vaciar';
+  clearTimer = setTimeout(resetClear, 3500);
+});
+loadCart(); renderCart(); updateBadges();
+
+/* ============ CONTACTO ============ */
+function cbox(cls, ico, label, value, url, attrs){
+  var inner = '<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-' + ico + '"/></svg><span><small>' + label + '</small><b>' + esc(value) + '</b></span>';
+  return url ? '<a class="cbox ' + cls + '"' + (attrs || '') + ' target="_blank" rel="noopener" href="' + url + '">' + inner + '</a>' : '<div class="cbox ' + cls + '">' + inner + '</div>';
+}
+/* En Contacto el WhatsApp va directo (sin preguntar por el menú). Mensaje para dudas o quejas: */
+var CONTACT_MSG = 'Hola, tengo una duda o comentario sobre Delicias del Barrio.';
+document.getElementById('contact').innerHTML =
+  cbox('wa','wa','WhatsApp', CONFIG.whatsappLabel, wa(CONTACT_MSG), ' data-wa="' + esc(CONTACT_MSG) + '" data-direct') +
+  (CONFIG.whatsapp2 ? cbox('wa','wa','WhatsApp', CONFIG.whatsapp2Label, wa(CONTACT_MSG, CONFIG.whatsapp2), ' data-wa="' + esc(CONTACT_MSG) + '" data-direct data-num="' + CONFIG.whatsapp2 + '"') : '') +
+  cbox('fb','fb','Facebook', CONFIG.facebook.label, CONFIG.facebook.url) +
+  cbox('tk','tk','TikTok', CONFIG.tiktok.label, CONFIG.tiktok.url);
+
+/* ============ ZONAS DE ENTREGA (flecha de la ventanita verde) ============ */
+var zBtn = document.getElementById('zonasBtn'), zBox = document.getElementById('zonas'), zTxt = document.getElementById('zonasTxt');
+document.getElementById('zonasList').innerHTML = ZONAS.map(function(z){ return '<li>' + esc(z) + '</li>'; }).join('');
+function setZonas(open){
+  zBox.hidden = !open;
+  zBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  zTxt.textContent = open ? 'Ocultar zonas de entrega' : 'Ver zonas de entrega';
+  /* al abrir, se acerca el cuadro de zonas: en celular queda justo debajo del encabezado; en computadora baja solo lo necesario */
+  if (open) zBox.scrollIntoView({ block: window.matchMedia('(max-width:859px)').matches ? 'start' : 'nearest' });
+}
+zBtn.addEventListener('click', function(){ setZonas(zBox.hidden); });
+document.getElementById('zonasClose').addEventListener('click', function(){ setZonas(false); zBtn.scrollIntoView({ block: 'center' }); zBtn.focus({ preventScroll: true }); });
+
+/* ============ NAVEGACIÓN MÓVIL ============ */
+var burger = document.getElementById('burger'), nav = document.getElementById('nav');
+function setNav(open){
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+}
+burger.addEventListener('click', function(){ setNav(!nav.classList.contains('open')); });
+nav.addEventListener('click', function(e){ if (e.target.closest('a')) setNav(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setNav(false); });
+window.matchMedia('(min-width:900px)').addEventListener('change', function(){ setNav(false); });
+
+/* ============ SECCIÓN ACTIVA ============ */
+var links = {};
+document.querySelectorAll('.nav a.lnk').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+if ('IntersectionObserver' in window){
+  var so = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){
+        Object.keys(links).forEach(function(k){ links[k].removeAttribute('aria-current'); });
+        if (links[en.target.id]) links[en.target.id].setAttribute('aria-current','true');
+      }
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) so.observe(s); });
+
+  var ro = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } });
+  }, { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  document.querySelectorAll('.rv').forEach(function(el){ ro.observe(el); });
+} else {
+  document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ============ APERTURA ============ */
+(function(){
+  var root = document.documentElement, intro = document.getElementById('intro');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem('db_intro') === '1'; } catch(e){}
+  function ready(){ root.classList.add('ready'); }
+  function finish(){
+    if (!intro) return;
+    root.classList.remove('intro-on');
+    intro.classList.add('out');
+    ready();
+    setTimeout(function(){ if (intro && intro.parentNode) intro.parentNode.removeChild(intro); intro = null; }, 1200);
+    try { sessionStorage.setItem('db_intro','1'); } catch(e){}
+  }
+  if (reduce || seen){
+    if (intro) intro.parentNode.removeChild(intro);
+    intro = null; ready(); return;
+  }
+  root.classList.add('intro-on');
+  var t = setTimeout(finish, 2000);
+  function skip(){ clearTimeout(t); finish(); }
+  intro.addEventListener('click', skip);
+  document.getElementById('skipIntro').addEventListener('click', function(e){ e.stopPropagation(); skip(); });
+})();
+</script>
+</body>
+</html>
